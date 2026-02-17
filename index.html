@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn Eerste AI App</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        h1 { color: #1a73e8; }
+        #clock { font-size: 1.5rem; margin: 10px 0; color: #5f6368; }
+        input { padding: 10px; width: 70%; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px; background: #1a73e8; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #1557b0; }
+        ul { list-style: none; padding: 0; text-align: left; margin-top: 20px; }
+        li { background: #f9f9f9; margin: 5px 0; padding: 10px; border-radius: 5px; border-left: 4px solid #1a73e8; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Hallo Wereld! 🚀</h1>
+    <p>Dit is mijn eerste app, gemaakt met Gemini.</p>
+    <div id="clock">00:00:00</div>
+    
+    <div style="margin-top: 20px;">
+        <input type="text" id="taskInput" placeholder="Nieuwe taak...">
+        <button onclick="addTask()">Voeg toe</button>
+    </div>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    // Live klok functie
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString('nl-NL');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Takenlijst functie
+    function addTask() {
+        const input = document.getElementById('taskInput');
+        if (input.value === '') return;
+        const li = document.createElement('li');
+        li.innerText = input.value;
+        document.getElementById('taskList').appendChild(li);
+        input.value = '';
+    }
+</script>
+
+</body>
+</html>
